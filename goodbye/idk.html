@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="env.js"></script>
+<script>
+  (function () {
+    const tokenKey = window.APP_ENV?.ACCESS_TOKEN;
+    if (!tokenKey) {
+      window.location.replace('welcome.html');
+      return;
+    }
+
+    const isAllowed = sessionStorage.getItem(tokenKey) === 'true';
+    if (!isAllowed) {
+      window.location.replace('welcome.html');
+      return;
+    }
+
+    // One-time access token: force re-entry on each new visit/reload.
+    sessionStorage.removeItem(tokenKey);
+  })();
+</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Public+Sans:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#f7b6cb",
+              "primary-fixed": "#ffddeb",
+              "primary": "#d86fa1",
+              "surface-bright": "#f4f9ff",
+              "error": "#ba1a1a",
+              "surface-container-lowest": "#ffffff",
+              "secondary-container": "#dff1ff",
+              "outline-variant": "#cdd9e8",
+              "on-tertiary-fixed-variant": "#5d4a8a",
+              "on-primary-fixed": "#3a1730",
+              "on-surface": "#1b2a3a",
+              "background": "#f4f9ff",
+              "outline": "#8ea2bd",
+              "surface-dim": "#dde8f5",
+              "on-secondary-container": "#34506d",
+              "on-primary": "#ffffff",
+              "tertiary-fixed-dim": "#c7b6f4",
+              "surface-container-low": "#eef5ff",
+              "error-container": "#ffdad6",
+              "primary-container": "#ffe6f0",
+              "on-background": "#1b2a3a",
+              "on-primary-container": "#7f3a61",
+              "surface": "#f7fbff",
+              "on-error": "#ffffff",
+              "on-primary-fixed-variant": "#6a2f51",
+              "surface-container": "#e8f1fc",
+              "on-error-container": "#93000a",
+              "on-secondary": "#ffffff",
+              "surface-container-high": "#e1ecfa",
+              "tertiary": "#8f79cb",
+              "on-secondary-fixed": "#0f2740",
+              "secondary": "#5a9ed8",
+              "inverse-on-surface": "#ecf3fb",
+              "secondary-fixed": "#d9eeff",
+              "surface-variant": "#e4ecf7",
+              "tertiary-container": "#ebe3ff",
+              "on-secondary-fixed-variant": "#294766",
+              "inverse-surface": "#223247",
+              "surface-container-highest": "#d8e6f8",
+              "tertiary-fixed": "#f2ecff",
+              "surface-tint": "#d86fa1",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#59468f",
+              "inverse-primary": "#f7b6cb",
+              "on-surface-variant": "#3d536b",
+              "secondary-fixed-dim": "#b8d8f2",
+              "on-tertiary-fixed": "#2f1f5c"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Noto Serif"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .editorial-shadow {
+            box-shadow: 0 32px 32px rgba(28, 28, 26, 0.04);
+        }
+        .glass-effect {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!--
+  QUICK CUSTOMIZATION:
+  1) Replace text placeholders like [NAME] and [YOUR_QUOTE].
+  2) Put your photos in goodbye/images/ using the filenames in goodbye/images/README.txt.
+-->
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/80 glass-effect editorial-shadow">
+<div class="flex justify-between items-center w-full px-8 py-6 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-4">
+<span class="font-label text-xs md:text-sm text-secondary/90">My world is incomplete without you</span>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2">
+<h1 class="text-2xl font-headline italic text-primary tracking-tight">Till we meet again Fatimah Jaan</h1>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<div class="flex items-center gap-4 ml-4">
+<span class="material-symbols-outlined text-primary/70 cursor-pointer hover:text-secondary transition-colors" data-icon="favorite">favorite</span>
+<span class="material-symbols-outlined text-primary/70 cursor-pointer hover:text-secondary transition-colors" data-icon="settings">settings</span>
+</div>
+</nav>
+</div>
+</header>
+<main class="pt-32">
+<!-- Hero Section -->
+<section class="px-8 md:px-20 mb-24 max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-7 relative">
+<div class="aspect-[4/5] overflow-hidden rounded-xl bg-surface-container shadow-sm">
+<img alt="Hero portrait" class="w-full h-full object-cover" src="images/hero-portrait.jpg"/>
+</div>
+<div class="absolute -bottom-6 -right-6 md:-right-12 bg-surface p-8 rounded-lg editorial-shadow max-w-sm">
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-secondary mb-3 block">Personal Dedication</span>
+<h2 class="text-4xl md:text-5xl font-headline italic text-primary leading-tight mb-4">To My Dearest Fatimah</h2>
+<p class="text-on-surface-variant leading-relaxed italic">"Ulloo meri I will miss you more than I've ever missed anything in this life"</p>
+</div>
+</div>
+<div class="md:col-span-5 md:pt-24">
+<div class="border-l border-outline-variant/30 pl-8 py-4">
+<div class="w-full max-w-md mx-auto aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high mb-6">
+<img alt="Extra memory photo" class="w-full h-full object-cover" src="images/intro-extra.jpg"/>
+</div>
+<p class="text-lg text-on-surface-variant font-light leading-relaxed">
+              I dont know hum abh phir kab milain gai, and i want to leave something here , as a present and as a sign of hope k one day I will get to hold u in my arms and tell u more sweet stuff than what is in here
+                        </p>
+<button id="play-mehdi" class="mt-8 bg-primary text-on-primary px-8 py-4 rounded-lg font-label text-sm md:text-base font-semibold hover:opacity-90 transition-all">
+              PRESSS TO HEAR MEHDI TALK (WEAR HEADPHONES)
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Journey Timeline -->
+<section class="bg-surface-container-low py-32 px-8 md:px-20 overflow-hidden">
+<div class="max-w-screen-xl mx-auto">
+<div class="mb-20 text-center">
+<span class="font-label text-[10px] uppercase tracking-[0.3em] text-secondary">A gallery of meri piyari jaan</span>
+<h3 class="text-4xl font-headline italic text-primary mt-2">A gallery of meri piyari jaan</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+<article class="bg-surface-container-lowest rounded-xl p-4 md:p-5 border border-outline-variant/20 lg:col-span-2">
+<div class="w-full h-64 rounded-lg overflow-hidden bg-surface-container-high">
+<img alt="Gallery photo 1" class="w-full h-full object-cover" src="images/timeline-1.jpg"/>
+</div>
+<h4 class="text-2xl font-headline text-primary text-center mt-4">Cool ulloo meri</h4>
+</article>
+<article class="bg-surface-container-lowest rounded-xl p-4 md:p-5 border border-outline-variant/20 lg:col-span-2">
+<div class="w-full h-64 rounded-lg overflow-hidden bg-surface-container-high">
+<img alt="Gallery photo 2" class="w-full h-full object-cover" src="images/timeline-2.jpg"/>
+</div>
+<h4 class="text-2xl font-headline text-primary text-center mt-4">I mean i took this pick</h4>
+</article>
+<article class="bg-surface-container-lowest rounded-xl p-4 md:p-5 border border-outline-variant/20 lg:col-span-2">
+<div class="w-full h-64 rounded-lg overflow-hidden bg-surface-container-high">
+<img alt="Gallery photo 3" class="w-full h-full object-cover" src="images/timeline-3.jpg"/>
+</div>
+<h4 class="text-2xl font-headline text-primary text-center mt-4">I wish we hugged</h4>
+</article>
+<article class="bg-surface-container-lowest rounded-xl p-4 md:p-5 border border-outline-variant/20 lg:col-span-2 lg:col-start-2">
+<div class="w-full h-64 rounded-lg overflow-hidden bg-surface-container-high">
+<img alt="Gallery photo 4" class="w-full h-full object-cover" src="images/timeline-4.jpg"/>
+</div>
+<h4 class="text-2xl font-headline text-primary text-center mt-4">I LOVE ur ye wala fit</h4>
+</article>
+<article class="bg-surface-container-lowest rounded-xl p-4 md:p-5 border border-outline-variant/20 lg:col-span-2 lg:col-start-4">
+<div class="w-full h-64 rounded-lg overflow-hidden bg-surface-container-high">
+<img alt="Gallery photo 5" class="w-full h-full object-cover" src="images/timeline-5.jpg"/>
+</div>
+<h4 class="text-2xl font-headline text-primary text-center mt-4">Aisai hi hasti raho jaan</h4>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- Favorite Memories Carousel (Asymmetric Gallery) -->
+<section class="py-32 px-8 md:px-20 max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-xl">
+<span class="font-label text-[10px] uppercase tracking-[0.3em] text-secondary">The Collection</span>
+<h3 class="text-4xl font-headline italic text-primary mt-2">Pics I like of us</h3>
+</div>
+</div>
+<!-- Bento/Artifact Layout -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 items-start">
+<div class="space-y-6 pt-12">
+<div class="aspect-square bg-surface-container-high rounded-lg overflow-hidden relative group">
+<img alt="Memory 1" class="w-full h-full object-cover" src="images/memory-1.jpg"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-label text-[10px] uppercase tracking-widest">[MEMORY_1_LABEL]</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="aspect-[4/5] bg-surface-container-high rounded-lg overflow-hidden relative group">
+<img alt="Memory 2" class="w-full h-full object-cover" src="images/memory-2.jpg"/>
+<div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-label text-[10px] uppercase tracking-widest">[MEMORY_2_LABEL]</span>
+</div>
+</div>
+<div class="aspect-[3/2] bg-surface-container-high rounded-lg overflow-hidden relative group">
+<img alt="Memory 3" class="w-full h-full object-cover" src="images/memory-3.jpg"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-label text-[10px] uppercase tracking-widest">[MEMORY_3_LABEL]</span>
+</div>
+</div>
+</div>
+<div class="space-y-6 pt-24">
+<div class="aspect-square bg-surface-container-high rounded-lg overflow-hidden relative group">
+<img alt="Memory 4" class="w-full h-full object-cover" src="images/memory-4.jpg"/>
+<div class="absolute inset-0 bg-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-label text-[10px] uppercase tracking-widest">[MEMORY_4_LABEL]</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="aspect-[4/5] bg-surface-container-high rounded-lg overflow-hidden relative group">
+<img alt="Memory 5" class="w-full h-full object-cover" src="images/memory-5.jpg"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-label text-[10px] uppercase tracking-widest">[MEMORY_5_LABEL]</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- My Promise To You -->
+<section class="mb-32 px-8">
+<div class="max-w-4xl mx-auto bg-white rounded-xl p-12 md:p-24 border border-outline-variant/10 editorial-shadow text-center relative overflow-hidden">
+<!-- Decorative Blue Accent -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-container/20 rounded-bl-[100%]"></div>
+<div class="text-lg md:text-xl font-headline italic leading-relaxed text-secondary max-w-3xl mx-auto text-left">
+<span class="text-primary font-semibold">Meri Piyari Fatimah Jaan</span> , This is the last thing i ever thought id be saying when we first confessed but here we are, Allah ki krni i guess. <span class="text-primary font-semibold">Fatimah</span> you have become the light in my dull bakwas si life and you set urself in to my life aisai k abh zindagi nhi hoti merai sai without u, like sahih mai nhi hoti aur i could talk for hours abt how you've impacted me and changed me and changed my life and tab bhi kam hoga. <span class="text-primary font-semibold">Meri ulloo</span> you've let me cry to you do many times , you've let me be wtv and you've never left me alone even tho you owed me nothing ever and i dont know how to step into this nee phase of life that we have agreed upon kiounke every part of me has become used to you. <span class="text-primary font-semibold">Fatimah</span> , <span class="text-primary font-semibold">meri jaan</span> , u are as essential to my life as breathing is. You are to my eyes what water is to a scorched throat. You are the embodiment of so many great things. <span class="text-primary font-semibold">Fatimah</span> idk why u look doen on urself lekin tumse piyari koi larki na hai na hogi. Tumhe pata hai ur awaaz is genuinely something that makes me feel better and idk how i'm supposed to live without that . <span class="text-primary font-semibold">Meri jaan</span> pls khayal rakhna ye kuch time jo hum saath nhi hai and please na bhoolna mujhe and please don't ever give up kisi bhi cheez pai and please know Allah has so muchhhh in store for you<br/><br/>Like dherrrr sari achi cheezain for you and I hope i'm one of them<br/><br/>idk how to end this honestly<br/><br/>i j wanna talk to you about you forever<br/><br/><span class="text-primary font-semibold">meri jaan</span> i love you (ik this is gonna piss you off but i do)<br/><br/>sorry ainda nhi bolon ga dw<br/><br/>Allah hafiz <span class="text-primary font-semibold">fatimah jaan</span><br/><br/>See u in 2 years ig.
+<br/><br/>
+p.s. I recorded all this and tried to transcribe as best as i could
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-primary/15 bg-surface-container-low">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-12 py-10 gap-6 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="graphic_eq">graphic_eq</span>
+<span class="font-headline italic text-lg text-primary">Till we meet again Fatimah Jaan</span>
+</div>
+<p class="font-label text-[10px] uppercase tracking-[0.1em] text-primary/60">@ 30th March '26 , See u on 26th Nov '28</p>
+</div>
+</footer>
+<script>
+  // Play the voice note when the hero button is pressed.
+  const mehdiButton = document.getElementById('play-mehdi');
+  const mehdiAudio = new Audio('mehdi.m4a');
+  mehdiAudio.preload = 'auto';
+
+  if (mehdiButton) {
+    mehdiButton.addEventListener('click', async () => {
+      try {
+        mehdiAudio.currentTime = 0;
+        await mehdiAudio.play();
+      } catch (error) {
+        console.error('Unable to play mehdi.m4a', error);
+      }
+    });
+  }
+
+  // Allow each local image to load as either .jpg or .jpeg automatically.
+  document.querySelectorAll('img[src^="images/"]').forEach((img) => {
+    img.addEventListener('error', () => {
+      if (img.dataset.fallbackTried === '1') return;
+
+      const originalSrc = img.getAttribute('src') || '';
+      let fallbackSrc = originalSrc;
+
+      if (/\.jpg$/i.test(originalSrc)) {
+        fallbackSrc = originalSrc.replace(/\.jpg$/i, '.jpeg');
+      } else if (/\.jpeg$/i.test(originalSrc)) {
+        fallbackSrc = originalSrc.replace(/\.jpeg$/i, '.jpg');
+      }
+
+      if (fallbackSrc !== originalSrc) {
+        img.dataset.fallbackTried = '1';
+        img.setAttribute('src', fallbackSrc);
+      }
+    });
+  });
+</script>
+</body></html>
