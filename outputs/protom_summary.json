@@ -1,0 +1,62 @@
+{
+  "n": 20,
+  "accuracy": 1.0,
+  "by_tier": {
+    "T1": 1.0
+  },
+  "by_trap_type": {
+    "standard": 1.0
+  },
+  "calibration_curve": [
+    {
+      "bin": "0-10%",
+      "count": 0,
+      "empirical_accuracy": null
+    },
+    {
+      "bin": "10-20%",
+      "count": 0,
+      "empirical_accuracy": null
+    },
+    {
+      "bin": "20-30%",
+      "count": 0,
+      "empirical_accuracy": null
+    },
+    {
+      "bin": "30-40%",
+      "count": 0,
+      "empirical_accuracy": null
+    },
+    {
+      "bin": "40-50%",
+      "count": 0,
+      "empirical_accuracy": null
+    },
+    {
+      "bin": "50-60%",
+      "count": 0,
+      "empirical_accuracy": null
+    },
+    {
+      "bin": "60-70%",
+      "count": 0,
+      "empirical_accuracy": null
+    },
+    {
+      "bin": "70-80%",
+      "count": 0,
+      "empirical_accuracy": null
+    },
+    {
+      "bin": "80-90%",
+      "count": 0,
+      "empirical_accuracy": null
+    },
+    {
+      "bin": "90-100%",
+      "count": 20,
+      "empirical_accuracy": 1.0
+    }
+  ]
+}
